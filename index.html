@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ID Master - تصميم بطاقات احترافية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header h1 i {
+            font-size: 2rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Main Card */
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: #6c757d;
+            border: none;
+            background: none;
+            font-size: 1rem;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            background: white;
+        }
+
+        .tab:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        /* Content */
+        .content {
+            padding: 30px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+
+        .upload-area:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .upload-area p {
+            color: #6c757d;
+            margin: 10px 0;
+        }
+
+        .upload-area .small {
+            font-size: 0.85rem;
+            color: #adb5bd;
+        }
+
+        /* Preview */
+        .preview-area {
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .preview-area img {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading i {
+            font-size: 2rem;
+            color: #667eea;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Result */
+        .result-area {
+            margin-top: 30px;
+            text-align: center;
+            display: none;
+        }
+
+        .result-area img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 15px;
+        }
+
+        /* Alert */
+        .alert {
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .upload-area {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <i class="fas fa-id-card"></i>
+                ID Master
+                <i class="fas fa-robot"></i>
+            </h1>
+            <p>تصميم بطاقات احترافية باستخدام الذكاء الاصطناعي</p>
+        </div>
+
+        <div class="main-card">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('ai')">
+                    <i class="fas fa-brain"></i> ذكاء اصطناعي
+                </button>
+                <button class="tab" onclick="switchTab('manual')">
+                    <i class="fas fa-edit"></i> إدخال يدوي
+                </button>
+            </div>
+
+            <div class="content">
+                <!-- تبويب الذكاء الاصطناعي -->
+                <div id="ai-tab" class="tab-content active">
+                    <div class="alert" id="ai-alert"></div>
+                    
+                    <div id="ai-upload-area">
+                        <div class="upload-area" onclick="document.getElementById('ai-file').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>اضغط لرفع صورة البطاقة</p>
+                            <p class="small">يدعم: JPG, PNG (حجم أقل من 16MB)</p>
+                        </div>
+                        <input type="file" id="ai-file" accept="image/*" style="display: none" onchange="uploadWithAI(this)">
+                    </div>
+                    
+                    <div class="preview-area" id="ai-preview">
+                        <img id="ai-preview-img" src="">
+                        <div class="loading" id="ai-loading">
+                            <i class="fas fa-spinner"></i>
+                            <p>جاري معالجة الصورة...</p>
+                        </div>
+                    </div>
+                    
+                    <div id="ai-form" style="display: none;">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> الاسم الرباعي</label>
+                            <input type="text" id="ai-name" placeholder="أدخل الاسم الرباعي">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar"></i> تاريخ الميلاد</label>
+                            <input type="text" id="ai-dob" placeholder="مثال: 2000/01/01">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-palette"></i> اختيار القالب</label>
+                            <select id="ai-template">
+                                <option value="template1.jpg">قالب 1</option>
+                                <option value="template2.jpg">قالب 2</option>
+                                <option value="template3.jpg">قالب 3</option>
+                                <option value="template4.jpg">قالب 4</option>
+                                <option value="template5.jpg">قالب 5</option>
+                                <option value="template6.jpg">قالب 6</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="generateCard('ai')" style="width: 100%">
+                            <i class="fas fa-magic"></i> تصميم البطاقة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- تبويب الإدخال اليدوي -->
+                <div id="manual-tab" class="tab-content">
+                    <div class="alert" id="manual-alert"></div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> الاسم الرباعي</label>
+                        <input type="text" id="manual-name" placeholder="أدخل الاسم الرباعي">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> تاريخ الميلاد</label>
+                        <input type="text" id="manual-dob" placeholder="مثال: 2000/01/01">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-palette"></i> اختيار القالب</label>
+                        <select id="manual-template">
+                            <option value="template1.jpg">قالب 1</option>
+                            <option value="template2.jpg">قالب 2</option>
+                            <option value="template3.jpg">قالب 3</option>
+                            <option value="template4.jpg">قالب 4</option>
+                            <option value="template5.jpg">قالب 5</option>
+                            <option value="template6.jpg">قالب 6</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="generateCard('manual')" style="width: 100%">
+                        <i class="fas fa-magic"></i> تصميم البطاقة
+                    </button>
+                </div>
+
+                <!-- نتيجة التصميم -->
+                <div id="result-area" class="result-area">
+                    <img id="result-image" src="">
+                    <div>
+                        <button class="btn btn-primary" onclick="downloadImage()">
+                            <i class="fas fa-download"></i> تحميل البطاقة
+                        </button>
+                        <button class="btn btn-secondary" onclick="resetForm()">
+                            <i class="fas fa-redo"></i> تصميم جديد
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentImageUrl = '';
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            if (tab === 'ai') {
+                document.querySelector('.tab').classList.add('active');
+                document.getElementById('ai-tab').classList.add('active');
+            } else {
+                document.querySelectorAll('.tab')[1].classList.add('active');
+                document.getElementById('manual-tab').classList.add('active');
+            }
+            
+            document.getElementById('result-area').style.display = 'none';
+        }
+
+        function uploadWithAI(input) {
+            const file = input.files[0];
+            if (!file) return;
+            
+            const preview = document.getElementById('ai-preview');
+            const previewImg = document.getElementById('ai-preview-img');
+            const loading = document.getElementById('ai-loading');
+            const uploadArea = document.getElementById('ai-upload-area');
+            const form = document.getElementById('ai-form');
+            const alertDiv = document.getElementById('ai-alert');
+            
+            // معاينة الصورة
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                preview.style.display = 'block';
+                uploadArea.style.display = 'none';
+                loading.style.display = 'block';
+            }
+            reader.readAsDataURL(file);
+            
+            // رفع الصورة للخادم
+            const formData = new FormData();
+            formData.append('image', file);
+            
+            fetch('/upload', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                loading.style.display = 'none';
+                
+                if (data.success) {
+                    document.getElementById('ai-name').value = data.extracted_name;
+                    document.getElementById('ai-dob').value = data.extracted_dob;
+                    form.style.display = 'block';
+                    
+                    if (!data.extracted_name && !data.extracted_dob) {
+                        showAlert('ai', 'لم يتم التعرف على البيانات تلقائياً، يرجى إدخالها يدوياً', 'warning');
+                    } else if (!data.extracted_name) {
+                        showAlert('ai', 'تم التعرف على تاريخ الميلاد، يرجى إدخال الاسم يدوياً', 'warning');
+                    } else if (!data.extracted_dob) {
+                        showAlert('ai', 'تم التعرف على الاسم، يرجى إدخال تاريخ الميلاد يدوياً', 'warning');
+                    } else {
+                        showAlert('ai', 'تم التعرف على البيانات بنجاح!', 'success');
+                    }
+                } else {
+                    showAlert('ai', 'خطأ: ' + data.error, 'error');
+                    form.style.display = 'block';
+                }
+            })
+            .catch(error => {
+                loading.style.display = 'none';
+                showAlert('ai', 'حدث خطأ في الاتصال بالخادم', 'error');
+                form.style.display = 'block';
+            });
+        }
+
+        function generateCard(type) {
+            let name, dob, template;
+            
+            if (type === 'ai') {
+                name = document.getElementById('ai-name').value.trim();
+                dob = document.getElementById('ai-dob').value.trim();
+                template = document.getElementById('ai-template').value;
+            } else {
+                name = document.getElementById('manual-name').value.trim();
+                dob = document.getElementById('manual-dob').value.trim();
+                template = document.getElementById('manual-template').value;
+            }
+            
+            if (!name) {
+                showAlert(type, 'يرجى إدخال الاسم', 'error');
+                return;
+            }
+            
+            if (!dob) {
+                showAlert(type, 'يرجى إدخال تاريخ الميلاد', 'error');
+                return;
+            }
+            
+            // إظهار التحميل
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التصميم...';
+            btn.disabled = true;
+            
+            fetch('/generate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: name,
+                    dob: dob,
+                    template: template
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                
+                if (data.success) {
+                    currentImageUrl = data.image_url;
+                    document.getElementById('result-image').src = currentImageUrl + '?t=' + new Date().getTime();
+                    document.getElementById('result-area').style.display = 'block';
+                    
+                    // تمرير للنتيجة
+                    document.getElementById('result-area').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    showAlert(type, 'خطأ: ' + data.error, 'error');
+                }
+            })
+            .catch(error => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                showAlert(type, 'حدث خطأ في الاتصال بالخادم', 'error');
+            });
+        }
+
+        function downloadImage() {
+            if (currentImageUrl) {
+                const link = document.createElement('a');
+                link.href = currentImageUrl;
+                link.download = 'national_id_card.jpg';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('result-area').style.display = 'none';
+            document.getElementById('ai-upload-area').style.display = 'block';
+            document.getElementById('ai-preview').style.display = 'none';
+            document.getElementById('ai-form').style.display = 'none';
+            document.getElementById('ai-file').value = '';
+            document.getElementById('ai-name').value = '';
+            document.getElementById('ai-dob').value = '';
+            document.getElementById('manual-name').value = '';
+            document.getElementById('manual-dob').value = '';
+            document.getElementById('ai-alert').style.display = 'none';
+            document.getElementById('manual-alert').style.display = 'none';
+        }
+
+        function showAlert(type, message, level) {
+            const alertDiv = document.getElementById(`${type}-alert`);
+            alertDiv.className = `alert alert-${level === 'success' ? 'success' : 'error'}`;
+            alertDiv.innerHTML = `<i class="fas fa-${level === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+            alertDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
